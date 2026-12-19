@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><script>(function () { function __cleanUrls(s) { return typeof s === 'string' ? s.replace(/https?:\/\/[^\s)'"]*\/__(?:vfs|preview)__\/[^/]+\/([^\s)'"?:]*)(?:\?(?:v|__gpv)=\d+)?/g, '$1') : s; } var __fwdMax = 100; var __fwdWindow = 250; var __fwdLogs = 0; var __fwdErrs = 0; var __fwdStart = Date.now(); var __fwdDropped = 0; var __fwdFlushing = false; function __emitDropped() { if (__fwdDropped <= 0) return; var d = __fwdDropped; __fwdDropped = 0; try { window.parent.postMessage({ type: 'console', method: 'warn', args: ['[Preview] suppressed ' + d + ' console message(s) — output is coming too fast (possible runaway loop).'] }, '*'); } catch (e) {} } function __fwd(method, args) { var now = Date.now(); if (now - __fwdStart > __fwdWindow) { __fwdStart = now; __fwdLogs = 0; __fwdErrs = 0; __emitDropped(); } var isErr = method === 'error'; if ((isErr ? __fwdErrs : __fwdLogs) >= __fwdMax) { __fwdDropped++; if (!__fwdFlushing) { __fwdFlushing = true; setTimeout(function () { __fwdFlushing = false; __emitDropped(); }, 0); } return; } if (isErr) { __fwdErrs++; } else { __fwdLogs++; } try { window.parent.postMessage({ type: 'console', method: method, args: args }, '*'); } catch (e) {} } var orig = { log: console.log, error: console.error, warn: console.warn, info: console.info }; ['log','error','warn','info'].forEach(function (m) { console[m] = function () { var args = Array.prototype.slice.call(arguments); __fwd(m, args.map(function (a) { try { if (a instanceof Error) return __cleanUrls(a.stack || (a.name + ': ' + a.message)); return __cleanUrls(typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)); } catch (e) { return String(a); } })); orig[m].apply(console, args); }; }); window.addEventListener('error', function (e) { var loc = e.filename ? (' at ' + __cleanUrls(e.filename) + ':' + e.lineno) : ''; __fwd('error', [__cleanUrls(String(e.message)) + loc]); }); window.addEventListener('unhandledrejection', function (e) { var r = e.reason && e.reason.stack ? e.reason.stack : e.reason; __fwd('error', [__cleanUrls('Unhandled Promise Rejection: ' + r)]); }); var __v = Number(new URLSearchParams(location.search).get("__gpv") || '0'); try { window.parent.postMessage({ type: 'preview-booting', version: __v }, '*'); } catch (e) {} var __sentRendered = false; function __reportRendered() { if (__sentRendered) return; __sentRendered = true; try { window.parent.postMessage({ type: 'preview-rendered', version: __v }, '*'); } catch (e) {} } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __reportRendered); else __reportRendered(); window.addEventListener('load', __reportRendered); })();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Form</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        form {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        fieldset {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        legend {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            padding: 0 10px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSDqgEJTIhXci_N15bmlZggrAicCa7O7dYTSiQkR0Eog&s=10
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 6px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .radio-option label {
+            margin-bottom: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            accent-color: #3b82f6;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        input[type="submit"] {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #1d4ed8;
+        }
+
+        input[type="reset"] {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+
+    <form action="#" method="post">
+        <fieldset>
+            <legend>Student Information Form</legend>
+
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="student_name" placeholder="Enter your full name" required="">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="student_email" placeholder="example@domain.com" required="">
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="student_age" min="10" max="100" placeholder="Enter your age" required="">
+            </div>
+
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="male" name="gender" value="Male" required="">
+                        <label for="male">Male</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="female" name="gender" value="Female">
+                        <label for="female">Female</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="other" name="gender" value="Other">
+                        <label for="other">Other</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Favourite Subject:</label>
+                <select id="subject" name="favourite_subject">
+                    <option value="computer_science" selected="selected">Computer Science</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="physics">Physics</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <input type="submit" value="Submit">
+                <input type="reset" value="Reset">
+            </div>
+
+        </fieldset>
+    </form>
+
+
+
+</body></html>

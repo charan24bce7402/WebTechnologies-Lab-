@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><script>(function () { function __cleanUrls(s) { return typeof s === 'string' ? s.replace(/https?:\/\/[^\s)'"]*\/__(?:vfs|preview)__\/[^/]+\/([^\s)'"?:]*)(?:\?(?:v|__gpv)=\d+)?/g, '$1') : s; } var __fwdMax = 100; var __fwdWindow = 250; var __fwdLogs = 0; var __fwdErrs = 0; var __fwdStart = Date.now(); var __fwdDropped = 0; var __fwdFlushing = false; function __emitDropped() { if (__fwdDropped <= 0) return; var d = __fwdDropped; __fwdDropped = 0; try { window.parent.postMessage({ type: 'console', method: 'warn', args: ['[Preview] suppressed ' + d + ' console message(s) — output is coming too fast (possible runaway loop).'] }, '*'); } catch (e) {} } function __fwd(method, args) { var now = Date.now(); if (now - __fwdStart > __fwdWindow) { __fwdStart = now; __fwdLogs = 0; __fwdErrs = 0; __emitDropped(); } var isErr = method === 'error'; if ((isErr ? __fwdErrs : __fwdLogs) >= __fwdMax) { __fwdDropped++; if (!__fwdFlushing) { __fwdFlushing = true; setTimeout(function () { __fwdFlushing = false; __emitDropped(); }, 0); } return; } if (isErr) { __fwdErrs++; } else { __fwdLogs++; } try { window.parent.postMessage({ type: 'console', method: method, args: args }, '*'); } catch (e) {} } var orig = { log: console.log, error: console.error, warn: console.warn, info: console.info }; ['log','error','warn','info'].forEach(function (m) { console[m] = function () { var args = Array.prototype.slice.call(arguments); __fwd(m, args.map(function (a) { try { if (a instanceof Error) return __cleanUrls(a.stack || (a.name + ': ' + a.message)); return __cleanUrls(typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)); } catch (e) { return String(a); } })); orig[m].apply(console, args); }; }); window.addEventListener('error', function (e) { var loc = e.filename ? (' at ' + __cleanUrls(e.filename) + ':' + e.lineno) : ''; __fwd('error', [__cleanUrls(String(e.message)) + loc]); }); window.addEventListener('unhandledrejection', function (e) { var r = e.reason && e.reason.stack ? e.reason.stack : e.reason; __fwd('error', [__cleanUrls('Unhandled Promise Rejection: ' + r)]); }); var __v = Number(new URLSearchParams(location.search).get("__gpv") || '0'); try { window.parent.postMessage({ type: 'preview-booting', version: __v }, '*'); } catch (e) {} var __sentRendered = false; function __reportRendered() { if (__sentRendered) return; __sentRendered = true; try { window.parent.postMessage({ type: 'preview-rendered', version: __v }, '*'); } catch (e) {} } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', __reportRendered); else __reportRendered(); window.addEventListener('load', __reportRendered); })();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Webpage</title>
+</head>
+<body>
+
+    <h1>My First Webpage</h1>
+
+    <p>
+        Hello! My name is Charan tej, and I am a computer science student who loves exploring how websites work. 
+        I enjoy solving logical puzzles and building creative digital projects from scratch. 
+        In my free time, I like learning new programming languages and staying updated with the latest tech trends.
+    </p>
+
+    <hr>
+
+    <h2>My Favourite Car</h2>
+    <img src="index_data/images_lydQ.jpeg" alt="Scenic Mountain Landscape" width="400">
+
+    <hr>
+
+    <h2>My Favourite Subjects</h2>
+    <ol>
+        <li>Web Development</li>
+        <li>Data Structures</li>
+        <li>Mathematics</li>
+    </ol>
+
+    <h2>My Hobbies</h2>
+    <ul>
+        <li>Watching Movies</li>
+        <li>Writing stories</li>
+        <li>Playing games</li>
+    </ul>
+
+    <hr>
+
+    <p>
+        Want to search for more information? 
+        <a href="https://google.com/" target="_blank" rel="noopener noreferrer">Visit Google</a>
+    </p>
+
+
+
+</body></html>
